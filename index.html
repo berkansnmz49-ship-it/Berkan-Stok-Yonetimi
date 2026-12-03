@@ -1,171 +1,85 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Berkan STOK</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#26364a">
+  <link rel="manifest" href="./manifest.json">
+  <title>Berkan Stok Yönetimi</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root{font-family:Arial,sans-serif;color:#1f2937;background:#f4f6f9}*{box-sizing:border-box}body{margin:0;padding:20px}main{max-width:1100px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}h1{color:#26364a;margin:8px 0 18px}.panel{background:white;border-radius:12px;padding:18px;margin:16px 0;box-shadow:0 2px 10px #17203312}.muted{color:#667085;font-size:14px}.hidden{display:none!important}label{display:block;font-size:14px;font-weight:600;margin:10px 0 5px}input{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:7px;font-size:16px}button{border:0;border-radius:7px;padding:11px 15px;background:#26364a;color:white;font-size:15px;cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}.secondary{background:#e8edf3;color:#26364a}.sell{background:#16794b;padding:8px 12px}.danger{background:#a83232}form .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;margin-top:8px;min-width:720px}th,td{border:1px solid #d5dbe3;padding:11px 12px;text-align:center}th{background:#26364a;color:white}td:first-child{text-align:left;font-weight:600}tbody tr:nth-child(even){background:#f2f5f8}.status{padding:10px;border-radius:7px;margin:10px 0;background:#eef2f6}.error{background:#fff0f0;color:#9b2424}.stats{display:flex;gap:18px;flex-wrap:wrap}.stats strong{font-size:22px;display:block}.small{font-size:12px;color:#667085}@media(max-width:600px){body{padding:12px}.panel{padding:14px}form .grid{grid-template-columns:1fr}h1{font-size:23px}}
+  </style>
 </head>
-<style>
-
-  table {
-
-    width: 100%;
-
-    border-collapse: collapse;
-
-    margin-top: 20px;
-
-    font-family: Arial, sans-serif;
-
-  }
-
-  th, td {
-
-    border: 1px solid #ccc;
-
-    padding: 12px 16px;
-
-    text-align: center;
-
-  }
-
-  th {
-
-    background-color: #26364a;
-
-    color: white;
-
-  }
-
-  td:first-child {
-
-    text-align: left;
-
-    font-weight: 500;
-
-  }
-
-  tr:nth-child(even) {
-
-    background-color: #f2f5f8;
-
-  }
-
-</style>
 <body>
-   <table><thead><tr>
-<th>Ürün ADı</th>
-<th>Alış Fiyatı</th>
-<th>Satış Fiyatı</th>
-<th>Stok Adeti</th>
-<th>Satılan Adet</th>
-<th>Kalan Stok</th>
-   </tr>
-</thead>
-<tbody><tr>
-    <td>Sarı Dog TKM</td>
-    <td>670</td>
-    <td>1200</td>
-    <td>5</td>
-    <td>0</td>
-    <td>5</td>
-</tr></tbody>
-<tbody><tr>
-    <td>Mavi Ekose TKM </td>
-    <td>670</td>
-    <td>1200</td>
-    <td>5</td>
-    <td>0</td>
-    <td>5</td>
-</tr></tbody>
-<tbody><tr>
-    <td>Ekose Fırfırlı Elbise </td>
-    <td>650</td>
-    <td>1200</td>
-    <td>10</td>
-    <td>0</td>
-    <td>10</td>
-</tr></tbody>
-<tbody><tr>
-    <td>Unicon Club Ekru TKM</td>
-    <td>650</td>
-    <td>1200</td>
-    <td>5</td>
-    <td>0</td>
-    <td>5</td>
-</tr></tbody>
-<tbody><tr>
-    <td>Pembe Ceket TKM </td>
-    <td>750</td>
-    <td>1300</td>
-    <td>5</td>
-    <td>0</td>
-    <td>5</td>
-</tr></tbody>
-<tbody><tr>
-    <td>Lila-Czg Pant TKM </td>
-    <td>650</td>
-    <td>1200</td>
-    <td>5</td>
-    <td>0</td>
-    <td>5</td>
-</tr></tbody>
-<tbody><tr>
-    <td>Kirazlı Triko TKM</td>
-    <td>750</td>
-    <td>1300</td>
-    <td>5</td>
-    <td>0</td>
-    <td>5</td>
-</tr></tbody>
-<tbody><tr>
-    <td>Erku-Kalp Tavşan TKM </td>
-    <td>580</td>
-    <td>1100</td>
-    <td>5</td>
-    <td>0</td>
-    <td>5</td>
-</tr></tbody>
-<tbody><tr>
-    <td>Kpton Snowman Mont </td>
-    <td>600</td>
-    <td>1200</td>
-    <td>5</td>
-    <td>0</td>
-    <td>5</td>
-</tr></tbody>
-<tbody><tr>
-    <td>Kırmızı Fermuarlı TKM </td>
-    <td>650</td>
-    <td>1200</td>
-    <td>5</td>
-    <td>0</td>
-    <td>5</td>
-</tr></tbody>
-<tbody><tr>
-    <td>Pembe Fermuarlı TKM</td>
-    <td>650</td>
-    <td>1200</td>
-    <td>5</td>
-    <td>0</td>
-    <td>5</td>
-</tr></tbody>
-<tbody><tr>
-    <td>Üç İplikli TKM</td>
-    <td>580</td>
-    <td>1200</td>
-    <td>5</td>
-    <td>0</td>
-    <td>5</td>
-</tr></tbody>
-<tbody><tr>
-    <td>Üç İplikli TKM</td>
-    <td>580</td>
-    <td>1200</td>
-    <td>5</td>
-    <td>0</td>
-    <td>5</td>
-</tr></tbody>
-</table> 
+<main>
+  <div class="top"><h1>Berkan Stok Yönetimi</h1><button id="logoutBtn" class="secondary hidden">Çıkış yap</button></div>
+  <div id="status" class="status">Bağlantı hazırlanıyor…</div>
+  <section id="loginPanel" class="panel hidden">
+    <h2>Giriş yap</h2>
+    <form id="loginForm">
+      <label for="email">E-posta</label><input id="email" type="email" autocomplete="username" required>
+      <label for="password">Parola</label><input id="password" type="password" autocomplete="current-password" required>
+      <p><button type="submit">Giriş yap</button></p>
+    </form>
+    <p class="muted">Supabase Authentication bölümünde oluşturduğun kullanıcıyla giriş yap.</p>
+  </section>
+  <section id="appPanel" class="hidden">
+    <div class="panel"><div class="stats"><div><span class="muted">Ürün çeşidi</span><strong id="productCount">0</strong></div><div><span class="muted">Toplam kalan stok</span><strong id="stockTotal">0</strong></div><div><span class="muted">Toplam satılan</span><strong id="soldTotal">0</strong></div></div></div>
+    <section class="panel">
+      <div class="top"><h2>Ürünler</h2><button id="refreshBtn" class="secondary" type="button">Yenile</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Ürün adı</th><th>Alış fiyatı</th><th>Satış fiyatı</th><th>Stok adedi</th><th>Satılan adet</th><th>Kalan stok</th><th>İşlem</th></tr></thead><tbody id="productsBody"><tr><td colspan="7">Yükleniyor…</td></tr></tbody></table></div>
+    </section>
+    <section class="panel">
+      <h2>Yeni ürün ekle</h2>
+      <form id="productForm"><div class="grid">
+        <div><label for="productName">Ürün adı</label><input id="productName" required maxlength="120"></div>
+        <div><label for="purchasePrice">Alış fiyatı (TL)</label><input id="purchasePrice" type="number" min="0" step="0.01" required></div>
+        <div><label for="salePrice">Satış fiyatı (TL)</label><input id="salePrice" type="number" min="0" step="0.01" required></div>
+        <div><label for="stockQuantity">Başlangıç stok adedi</label><input id="stockQuantity" type="number" min="0" step="1" required></div>
+      </div><p><button type="submit">Ürünü kaydet</button></p></form>
+    </section>
+  </section>
+  <p class="small">Stok bilgileri çevrim içi veritabanından yüklenir. Satış işlemi veritabanında atomik olarak yapılır.</p>
+</main>
+<script>
+  // Bu iki değer Supabase projenizin genel (publishable) bağlantı bilgileridir.
+  const SUPABASE_URL = 'https://heaxpbdojtzoniyvkzqs.supabase.co';
+  const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_oB-a-gcHKh6luRuvjElEEg_1RzVvCwj';
+  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+  const $ = (id) => document.getElementById(id);
+  let products = [];
+  function showStatus(message, isError=false){$('status').textContent=message;$('status').classList.toggle('error',isError)}
+  function money(value){return Number(value).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2})+' TL'}
+  function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+  async function loadProducts(){
+    showStatus('Ürünler yükleniyor…');
+    const {data,error}=await db.from('products').select('id,name,purchase_price,sale_price,stock_quantity,sold_quantity').order('id');
+    if(error){showStatus('Ürünler yüklenemedi: '+error.message,true);return}
+    products=data||[];renderProducts();showStatus('Bağlantı başarılı. Veriler güncel.');
+  }
+  function renderProducts(){
+    $('productCount').textContent=products.length;
+    $('stockTotal').textContent=products.reduce((s,p)=>s+Number(p.stock_quantity),0);
+    $('soldTotal').textContent=products.reduce((s,p)=>s+Number(p.sold_quantity),0);
+    $('productsBody').innerHTML=products.length?products.map(p=>`<tr><td>${escapeHtml(p.name)}</td><td>${money(p.purchase_price)}</td><td>${money(p.sale_price)}</td><td>${Number(p.stock_quantity)+Number(p.sold_quantity)}</td><td>${p.sold_quantity}</td><td>${p.stock_quantity}</td><td><button class="sell" data-sell="${p.id}" ${Number(p.stock_quantity)<=0?'disabled':''}>Satış yap</button></td></tr>`).join(''):'<tr><td colspan="7">Henüz ürün yok.</td></tr>';
+  }
+  async function checkSession(){
+    const {data:{session},error}=await db.auth.getSession();
+    if(error){showStatus(error.message,true);return}
+    const loggedIn=!!session;
+    $('loginPanel').classList.toggle('hidden',loggedIn);
+    $('appPanel').classList.toggle('hidden',!loggedIn);
+    $('logoutBtn').classList.toggle('hidden',!loggedIn);
+    if(loggedIn) await loadProducts(); else showStatus('Devam etmek için giriş yap.');
+  }
+  $('loginForm').addEventListener('submit',async e=>{e.preventDefault();showStatus('Giriş yapılıyor…');const {error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){showStatus('Giriş başarısız: '+error.message,true);return}await checkSession()});
+  $('logoutBtn').addEventListener('click',async()=>{const {error}=await db.auth.signOut();if(error)showStatus(error.message,true);else await checkSession()});
+  $('refreshBtn').addEventListener('click',loadProducts);
+  $('productsBody').addEventListener('click',async e=>{const btn=e.target.closest('[data-sell]');if(!btn)return;const id=Number(btn.dataset.sell);if(!confirm('Bu üründen 1 adet satış kaydı oluşturulsun mu?'))return;btn.disabled=true;showStatus('Satış kaydediliyor…');const {data,error}=await db.rpc('sell_product',{p_product_id:id});if(error){showStatus('Satış kaydedilemedi: '+error.message,true);btn.disabled=false;return}if(!data||data.length===0){showStatus('Stokta ürün kalmadığı için satış yapılamadı.',true);await loadProducts();return}await loadProducts();showStatus('Satış kaydedildi. Stok güncellendi.')});
+  $('productForm').addEventListener('submit',async e=>{e.preventDefault();const record={name:$('productName').value.trim(),purchase_price:Number($('purchasePrice').value),sale_price:Number($('salePrice').value),stock_quantity:Number($('stockQuantity').value),sold_quantity:0};if(!record.name||record.stock_quantity<0||record.purchase_price<0||record.sale_price<0)return;const {error}=await db.from('products').insert(record);if(error){showStatus('Ürün eklenemedi: '+error.message,true);return}e.target.reset();await loadProducts();showStatus('Yeni ürün kaydedildi.')});
+  db.auth.onAuthStateChange((_event,session)=>{const loggedIn=!!session;$('loginPanel').classList.toggle('hidden',loggedIn);$('appPanel').classList.toggle('hidden',!loggedIn);$('logoutBtn').classList.toggle('hidden',!loggedIn);if(loggedIn)loadProducts()});
+  checkSession();
+</script>
 </body>
 </html>
