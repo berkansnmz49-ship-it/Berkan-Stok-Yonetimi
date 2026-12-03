@@ -8,7 +8,42 @@
   <title>Berkan Stok Yönetimi</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
-    :root{font-family:Arial,sans-serif;color:#1f2937;background:#f4f6f9}*{box-sizing:border-box}body{margin:0;padding:20px}main{max-width:1100px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}h1{color:#26364a;margin:8px 0 18px}.panel{background:white;border-radius:12px;padding:18px;margin:16px 0;box-shadow:0 2px 10px #17203312}.muted{color:#667085;font-size:14px}.hidden{display:none!important}label{display:block;font-size:14px;font-weight:600;margin:10px 0 5px}input{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:7px;font-size:16px}button{border:0;border-radius:7px;padding:11px 15px;background:#26364a;color:white;font-size:15px;cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}.secondary{background:#e8edf3;color:#26364a}.sell{background:#16794b;padding:8px 12px}form .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;margin-top:8px;min-width:680px}th,td{border:1px solid #d5dbe3;padding:11px 12px;text-align:center}th{background:#26364a;color:white}td:first-child{text-align:left;font-weight:600}tbody tr:nth-child(even){background:#f2f5f8}.status{padding:10px;border-radius:7px;margin:10px 0;background:#eef2f6}.error{background:#fff0f0;color:#9b2424}.stats{display:flex;gap:18px;flex-wrap:wrap}.stats strong{font-size:22px;display:block}.small{font-size:12px;color:#667085}@media(max-width:600px){body{padding:12px}.panel{padding:14px}form .grid{grid-template-columns:1fr}h1{font-size:23px}}
+    :root{font-family:Arial,sans-serif;color:#1f2937;background:#f4f6f9}*{box-sizing:border-box}body{margin:0;padding:20px}main{max-width:1100px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}h1{color:#26364a;margin:8px 0 18px}.panel{background:white;border-radius:12px;padding:18px;margin:16px 0;box-shadow:0 2px 10px #17203312}.muted{color:#667085;font-size:14px}.hidden{display:none!important}label{display:block;font-size:14px;font-weight:600;margin:10px 0 5px}input{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:7px;font-size:16px}button{border:0;border-radius:7px;padding:11px 15px;background:#26364a;color:white;font-size:15px;cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}.secondary{background:#e8edf3;color:#26364a}.sell{background:#16794b;padding:8px 12px}form .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;margin-top:8px;min-width:680px}th,td{border:1px solid #d5dbe3;padding:11px 12px;text-align:center}th{background:#26364a;color:white}td:first-child{text-align:left;font-weight:600}tbody tr:nth-child(even){background:#f2f5f8}.status{padding:10px;border-radius:7px;margin:10px 0;background:#eef2f6}.error{background:#fff0f0;color:#9b2424}.stats{display:flex;gap:18px;flex-wrap:wrap}.stats strong{font-size:22px;display:block}.small{font-size:12px;color:#667085}@media(max-width:600px){
+      body{padding:10px}
+      main{width:100%}
+      .top{align-items:flex-start}
+      h1{font-size:21px;line-height:1.25;margin:6px 0 12px}
+      h2{font-size:18px;margin:4px 0 12px}
+      .panel{padding:13px;margin:12px 0;border-radius:12px}
+      form .grid{grid-template-columns:1fr;gap:4px}
+      .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+      .stats>div{min-width:0;background:#f2f5f8;border-radius:9px;padding:10px 8px}
+      .stats .muted{font-size:11px;line-height:1.25;display:block;min-height:28px}
+      .stats strong{font-size:20px;overflow-wrap:anywhere}
+      .table-wrap{overflow:visible}
+      table{min-width:0;width:100%;margin-top:8px;border-collapse:separate;border-spacing:0}
+      table thead{display:none}
+      table,tbody{display:block}
+      tbody{display:grid;gap:10px}
+      tbody tr{display:block;background:#fff!important;border:1px solid #dce3eb;border-radius:11px;padding:11px;box-shadow:0 1px 4px #1720330b}
+      tbody td{display:flex;align-items:center;justify-content:space-between;gap:12px;border:0;border-bottom:1px solid #edf0f4;padding:8px 2px;text-align:right;font-size:14px;min-width:0}
+      tbody td:first-child{text-align:left;font-weight:700;font-size:16px;display:block;padding:3px 2px 10px;overflow-wrap:anywhere}
+      tbody td:first-child:before{display:none}
+      tbody td:before{content:attr(data-label);font-size:12px;color:#667085;font-weight:600;text-align:left;flex:0 0 auto}
+      tbody td:last-child{border-bottom:0;justify-content:stretch;gap:8px;padding-top:12px}
+      tbody td:last-child:before{display:none}
+      tbody td button{flex:1;min-height:42px;padding:10px 8px;font-size:14px}
+      .sell{padding:10px 8px}
+      .status{font-size:13px;line-height:1.4}
+      input{min-height:44px}
+      button{min-height:42px}
+      .small{line-height:1.4}
+    }
+    @media(min-width:601px) and (max-width:800px){
+      body{padding:14px}
+      .table-wrap{overflow-x:auto}
+      table{min-width:650px}
+    }
   </style>
 </head>
 <body>
@@ -100,12 +135,12 @@
     const colspan = isAdmin ? 7 : 6;
     $('productsBody').innerHTML = products.length
       ? products.map(p=>`<tr>
-          <td>${escapeHtml(p.name)}</td>
-          ${isAdmin ? `<td>${money(p.purchase_price)}</td>` : ''}
-          <td>${money(p.sale_price)}</td>
-          <td>${Number(p.stock_quantity)+Number(p.sold_quantity)}</td>
-          <td>${Number(p.sold_quantity)}</td>
-          <td>${Number(p.stock_quantity)}</td>
+          <td class="product-name">${escapeHtml(p.name)}</td>
+          ${isAdmin ? `<td data-label="Alış fiyatı">${money(p.purchase_price)}</td>` : ''}
+          <td data-label="Satış fiyatı">${money(p.sale_price)}</td>
+          <td data-label="Toplam adet">${Number(p.stock_quantity)+Number(p.sold_quantity)}</td>
+          <td data-label="Satılan adet">${Number(p.sold_quantity)}</td>
+          <td data-label="Kalan stok">${Number(p.stock_quantity)}</td>
           <td>
   <button class="sell" type="button" data-sell="${p.id}" ${Number(p.stock_quantity)<=0?'disabled':''}>Satış yap</button>
   ${isAdmin ? `<button class="delete" type="button" data-delete="${p.id}">Sil</button>` : ''}
