@@ -93,7 +93,60 @@
  #page-products .product-row td[data-label="Satış fiyatı"]{align-items:center;}
  #page-products .product-sale-price{font-size:18px;padding:8px 12px;}
  #page-products .product-stock-value{font-size:13px;}
- #page-products .product-row td[data-label="İşlem"]{padding-top:12px;}
+ #page-products .product-row td[data-label="İşlem"]{padding-top:12px;display:flex;flex-direction:column;align-items:stretch;gap:8px;}
+ #page-products .product-row td[data-label="İşlem"]:before{flex:0 0 auto;max-width:none;width:100%;margin-bottom:2px;}
+ #page-products .product-row td[data-label="İşlem"] button{display:block;width:100%;max-width:100%;min-height:44px;margin:0;padding:11px 14px;border-radius:10px;box-sizing:border-box;}
+ #page-products .product-row td[data-label="İşlem"] button.success{background:#14532d;color:#fff;border:1px solid #0f3f25;font-weight:800;box-shadow:0 2px 5px #14532d22;}
+ #page-products .product-row td[data-label="İşlem"] button.success:active{background:#0f3f25;}
+}
+
+
+/* Mobilde tüm menüler için ortak kart, buton ve boşluk düzeni */
+@media(max-width:600px){
+  .page{min-width:0}
+  .page>.panel,.page>.grid>.panel,#page-dashboard>.panel,#page-sales>.panel,#page-products>.panel,#page-staff>.panel{border:1.5px solid #d5dde7;box-shadow:0 4px 14px #17263d0d;border-radius:15px}
+  .section-head{gap:9px;margin-bottom:13px}
+  .section-head h2{font-size:16px;line-height:1.3}
+  .section-head>button,.staff-actions button{min-height:43px;padding:10px 13px;border-radius:10px;font-weight:800}
+  .section-head>button:not(.secondary),.staff-actions button:not(.secondary){background:#173653;color:#fff}
+  .section-head>button.secondary,.staff-actions button.secondary{background:#dce5ef;color:#18324e;border:1px solid #c5d1df}
+  .toolbar{margin-bottom:13px}
+  .toolbar input,.toolbar select{min-height:46px;border:1.5px solid #cbd5e1;background:#fbfcfe;border-radius:11px;font-size:14px}
+  .toolbar button{min-height:44px;background:#243f5d;color:#fff;font-weight:800}
+  #page-sales .table-wrap tbody tr,
+  #page-dashboard .table-wrap tbody tr,
+  #page-staff .table-wrap tbody tr{border:1.5px solid #d1dae5;border-left:4px solid #8da4bd;border-radius:14px;padding:12px 13px;box-shadow:0 4px 12px #17263d0d;background:#fff}
+  #page-sales .table-wrap tbody,
+  #page-dashboard .table-wrap tbody,
+  #page-staff .table-wrap tbody{gap:11px}
+  #page-sales .table-wrap tbody td,
+  #page-dashboard .table-wrap tbody td,
+  #page-staff .table-wrap tbody td{padding:9px 0;border-bottom:1px solid #e8edf3;font-size:13px;line-height:1.35}
+  #page-sales .table-wrap tbody td:before,
+  #page-dashboard .table-wrap tbody td:before,
+  #page-staff .table-wrap tbody td:before{flex-basis:39%;max-width:39%;font-size:11px;color:#526174;font-weight:800}
+  #page-sales .table-wrap tbody td:first-child,
+  #page-dashboard .table-wrap tbody td:first-child,
+  #page-staff .table-wrap tbody td:first-child{font-size:14px;color:#17263d;line-height:1.35;padding-bottom:10px;margin-bottom:2px}
+  #page-sales .table-wrap tbody td:last-child,
+  #page-dashboard .table-wrap tbody td:last-child,
+  #page-staff .table-wrap tbody td:last-child{border-bottom:0}
+  #page-sales .table-wrap tbody td[colspan],
+  #page-dashboard .table-wrap tbody td[colspan],
+  #page-staff .table-wrap tbody td[colspan]{display:block;text-align:center;border:0}
+  #page-dashboard .kpi,#page-reports .kpi{border:1.5px solid #d5dde7;box-shadow:0 3px 11px #17263d0b;border-radius:13px;background:#fff}
+  #page-dashboard .grid.two{gap:11px}
+  #page-dashboard .grid.two>.panel{border:1.5px solid #d5dde7;box-shadow:0 3px 11px #17263d0b}
+  #page-dashboard .alert-list .alert,#page-reports .alert-list .alert{border:1px solid #e0e6ee;border-radius:11px;padding:12px;font-size:13px;line-height:1.35}
+  #page-reports>.panel{margin-top:12px}
+  #page-staff .staff-actions{display:grid;grid-template-columns:1fr;gap:7px;width:100%}
+  #page-staff .section-head{align-items:stretch;flex-direction:column}
+  #page-staff .staff-actions button{width:100%}
+  #page-products .section-head{align-items:stretch}
+  #page-products .section-head #newProductBtn{width:100%;background:#173653;color:#fff}
+  #page-dashboard [data-goto="sales"]{background:#243f5d;color:#fff;min-height:42px}
+  .notice{font-size:11px;line-height:1.45;padding:9px 10px;background:#f7f9fc;border-radius:9px}
+  .status{border-radius:11px;padding:10px 12px}
 }
 
 </style></head>
