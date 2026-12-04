@@ -91,6 +91,39 @@
 @media(max-width:600px){.size-stock-list{gap:5px;margin-top:7px;max-width:100%}.size-chip{min-width:70px;padding:7px 8px;font-size:11px}.size-chip strong{font-size:12px}}
 
 
+
+/* Satılan adet ve yönetici alış fiyatı için daha belirgin bilgi rozetleri */
+#page-products .product-sold-value,
+#page-products .product-purchase-price{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:34px;
+  padding:7px 11px;
+  border-radius:9px;
+  font-size:13px;
+  font-weight:850;
+  white-space:nowrap;
+}
+#page-products .product-sold-value{
+  color:#6241a6;
+  background:#f2edff;
+  border:1px solid #dcd0ff;
+}
+#page-products .product-purchase-price{
+  color:#805b19;
+  background:#fbf3e5;
+  border:1px solid #ead8b4;
+}
+@media(max-width:600px){
+  #page-products .product-sold-value,
+  #page-products .product-purchase-price{
+    min-height:36px;
+    padding:8px 12px;
+    font-size:14px;
+  }
+}
+
 /* Ürün kartları: mobilde belirgin sınır, net fiyat ve stok etiketi */
 #page-products .product-row{background:#fff;}
 #page-products .product-row td{vertical-align:middle;}
@@ -195,7 +228,7 @@ document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',(
 async function loadProducts(){let q=isAdmin()?db.rpc('admin_list_products'):db.from('products').select('id,name,sale_price,stock_quantity,sold_quantity').order('id');const {data,error}=await q;if(error){status('Ürünler yüklenemedi: '+error.message,true);return;}products=data||[];const sz=await db.rpc('list_product_sizes');if(sz.error){status('Beden stokları yüklenemedi: '+sz.error.message,true);return;}productSizes=sz.data||[];renderProducts();renderDashboard();}
 async function loadSales(){const {data,error}=isAdmin()?await db.rpc('admin_list_sales_with_sizes',{p_limit:500}):await db.rpc('staff_list_my_sales',{p_limit:200});if(error){status('Satış raporu alınamadı. SQL kurulum dosyasının çalıştırıldığını kontrol et: '+error.message,true);sales=[];return;}sales=data||[];renderSales();renderDashboard();renderReports();}
 function stockBadge(n){return n<=0?'<span class="badge out">Tükendi</span>':n<=3?'<span class="badge low">Az stok</span>':'<span class="badge">Stokta</span>';}
-function renderProducts(){let list=[...products],term=$('productSearch').value.toLocaleLowerCase('tr-TR'),filter=$('stockFilter').value;list=list.filter(p=>p.name.toLocaleLowerCase('tr-TR').includes(term));if(filter==='low')list=list.filter(p=>Number(p.stock_quantity)<=3&&Number(p.stock_quantity)>0);if(filter==='out')list=list.filter(p=>Number(p.stock_quantity)<=0);$('productsBody').innerHTML=list.length?list.map(p=>`<tr class="product-row"><td data-label="Ürün"><strong class="product-name">${esc(p.name)}</strong><div class="sub">${sizeSummary(p.id)}</div></td>${isAdmin()?`<td data-label="Alış fiyatı">${money(p.purchase_price)}</td>`:''}<td data-label="Satış fiyatı"><strong class="product-sale-price">${money(p.sale_price)}</strong></td><td data-label="Satılan adet">${Number(p.sold_quantity||0)}</td><td data-label="Kalan stok"><strong class="product-stock-value">Kalan Stok: ${Number(p.stock_quantity||0)}</strong></td><td data-label="Durum">${stockBadge(Number(p.stock_quantity||0))}</td><td data-label="İşlem"><button class="success" data-sell="${p.id}" ${Number(p.stock_quantity)<=0||!sizesFor(p.id).length?'disabled':''}>Satış</button> ${isAdmin()?`<button class="secondary" data-sizes="${p.id}">Bedenleri düzenle</button> <button class="secondary" data-edit="${p.id}">Ürünü düzenle</button> <button class="danger" data-delete="${p.id}">Sil</button>`:''}</td></tr>`).join(''):'<tr><td colspan="7" class="empty">Bu filtrede ürün bulunamadı.</td></tr>';}
+function renderProducts(){let list=[...products],term=$('productSearch').value.toLocaleLowerCase('tr-TR'),filter=$('stockFilter').value;list=list.filter(p=>p.name.toLocaleLowerCase('tr-TR').includes(term));if(filter==='low')list=list.filter(p=>Number(p.stock_quantity)<=3&&Number(p.stock_quantity)>0);if(filter==='out')list=list.filter(p=>Number(p.stock_quantity)<=0);$('productsBody').innerHTML=list.length?list.map(p=>`<tr class="product-row"><td data-label="Ürün"><strong class="product-name">${esc(p.name)}</strong><div class="sub">${sizeSummary(p.id)}</div></td>${isAdmin()?`<td data-label="Alış fiyatı"><strong class="product-purchase-price">${money(p.purchase_price)}</strong></td>`:''}<td data-label="Satış fiyatı"><strong class="product-sale-price">${money(p.sale_price)}</strong></td><td data-label="Satılan adet"><strong class="product-sold-value">${Number(p.sold_quantity||0)} adet</strong></td><td data-label="Kalan stok"><strong class="product-stock-value">Kalan Stok: ${Number(p.stock_quantity||0)}</strong></td><td data-label="Durum">${stockBadge(Number(p.stock_quantity||0))}</td><td data-label="İşlem"><button class="success" data-sell="${p.id}" ${Number(p.stock_quantity)<=0||!sizesFor(p.id).length?'disabled':''}>Satış</button> ${isAdmin()?`<button class="secondary" data-sizes="${p.id}">Bedenleri düzenle</button> <button class="secondary" data-edit="${p.id}">Ürünü düzenle</button> <button class="danger" data-delete="${p.id}">Sil</button>`:''}</td></tr>`).join(''):'<tr><td colspan="7" class="empty">Bu filtrede ürün bulunamadı.</td></tr>';}
 
 function renderDashboard(){ $('kProducts').textContent=products.length;$('kStock').textContent=products.reduce((a,p)=>a+Number(p.stock_quantity||0),0);$('kSold').textContent=products.reduce((a,p)=>a+Number(p.sold_quantity||0),0);const low=products.filter(p=>Number(p.stock_quantity)<=3);$('lowCount').textContent=low.length+' ürün';$('lowStockList').innerHTML=low.length?low.map(p=>`<div class="alert"><span>${esc(p.name)}</span><strong>${Number(p.stock_quantity)} adet</strong></div>`).join(''):'<div class="alert empty">Düşük stoklu ürün yok. Gayet derli toplu.</div>';if(isAdmin()){let profit=sales.reduce((a,s)=>a+(Number(s.sale_price)-Number(s.purchase_price))*Number(s.quantity),0);$('kProfit').textContent=money(profit);let last=sales.slice(0,6);$('recentSales').innerHTML=last.length?last.map(s=>`<tr><td><strong>${esc(s.product_name)}</strong></td><td data-label="Tarih">${dateFmt(s.sold_at)}</td><td data-label="Adet">${s.quantity}</td><td data-label="Satış tutarı">${money(s.sale_price*s.quantity)}</td><td data-label="Kâr">${money((s.sale_price-s.purchase_price)*s.quantity)}</td></tr>`).join(''):'<tr><td colspan="5" class="empty">Henüz yeni satış kaydı yok.</td></tr>';renderWeekChart();}else{$('recentSales').innerHTML='<tr><td colspan="5" class="empty">Satış raporu yönetici hesabında görüntülenir.</td></tr>';}}
 function renderWeekChart(){let days=[];for(let i=6;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);let start=startOfDay(d),end=new Date(start);end.setDate(end.getDate()+1);let amount=sales.filter(s=>new Date(s.sold_at)>=start&&new Date(s.sold_at)<end).reduce((a,s)=>a+Number(s.sale_price)*Number(s.quantity),0);days.push({label:d.toLocaleDateString('tr-TR',{weekday:'short'}),amount});}let max=Math.max(1,...days.map(x=>x.amount));$('weekChart').innerHTML=days.map(x=>`<div class="bar-col"><b>${x.amount?Math.round(x.amount):''}</b><div class="bar" style="height:${Math.max(3,x.amount/max*72)}%"></div><span>${x.label}</span></div>`).join('');$('weekTotal').textContent=money(days.reduce((a,x)=>a+x.amount,0));}
