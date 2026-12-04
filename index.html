@@ -8,6 +8,20 @@
 @media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{padding:12px 14px;gap:10px}.brand{padding:4px 2px}.brand small{display:inline;margin-left:8px}.nav{display:flex;overflow:auto;gap:5px}.nav button{white-space:nowrap;padding:9px 11px;font-size:12px}.side-bottom{display:none}.main{padding:18px 14px 35px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}}
 @media(max-width:560px){.header{align-items:flex-start}.header h1{font-size:21px}.userbox{gap:6px}.userbox .who{display:none}.panel{padding:15px;border-radius:13px}.kpi strong{font-size:22px}.kpi{padding:14px}.field-grid{grid-template-columns:1fr}.toolbar{display:grid;grid-template-columns:1fr}.toolbar input{width:100%}th,td{padding:10px 8px}.table-wrap{margin:0 -4px}.section-head{align-items:flex-start}.bars{gap:5px}}
 
+/* Mobilde yönetici son işlemler ve satış geçmişi alan etiketlerini belirginleştir */
+@media(max-width:600px){
+  #recentSales td[data-label]::before,
+  #salesBody td[data-label]::before{
+    font-weight:800;
+    letter-spacing:.01em;
+  }
+  #recentSales td[data-label],
+  #salesBody td[data-label]{
+    padding-top:10px;
+    padding-bottom:10px;
+  }
+}
+
 @media(max-width:600px){
   body{overflow-x:hidden}
   .layout{display:block;min-width:0}
