@@ -64,6 +64,18 @@
   .table-wrap{overflow-x:auto}
 }
 
+
+/* Beden stokları: küçük, renk kodlu ve kolay taranabilir kutucuklar */
+.size-stock-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;max-width:390px}
+.size-chip{display:inline-flex;align-items:center;justify-content:space-between;gap:9px;min-width:76px;padding:6px 9px;border-radius:9px;border:1px solid #e4eaf0;background:#f7f9fc;color:#344054;font-size:11px;line-height:1.15;white-space:nowrap}
+.size-chip b{font-size:11px;font-weight:750}
+.size-chip strong{font-size:12px;font-weight:800;min-width:14px;text-align:center}
+.size-chip.available{background:#eaf6ef;border-color:#cde8d7;color:#176b45}
+.size-chip.low{background:#fff4df;border-color:#f1dfb8;color:#96600e}
+.size-chip.empty{background:#f1f3f6;border-color:#e1e5eb;color:#7a8492}
+.size-unset{display:inline-block;margin-top:5px;color:#8a94a3;font-size:12px;font-style:italic}
+@media(max-width:600px){.size-stock-list{gap:5px;margin-top:7px;max-width:100%}.size-chip{min-width:70px;padding:7px 8px;font-size:11px}.size-chip strong{font-size:12px}}
+
 </style></head>
 <body>
 <div id="loginScreen" class="login-wrap hidden"><section class="panel login"><h1>Stok & Satış Paneli</h1><p>İşletme yönetim sistemine giriş yap</p><div id="loginStatus" class="status">Kullanıcı adın ve parolanla giriş yap.</div><form id="loginForm"><div class="field"><label>Kullanıcı adı</label><input id="username" autocomplete="username" required></div><div class="field"><label>Parola</label><input id="password" type="password" autocomplete="current-password" required></div><button id="loginButton">Giriş yap</button></form><div class="notice">Güvenli giriş. Yetkiler kullanıcı rolüne göre belirlenir.</div></section></div>
@@ -88,7 +100,7 @@ const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);con
 let products=[],sales=[],productSizes=[],currentRole=null,currentUser=null;
 const SIZE_GROUPS={adult:['S','M','L','XL'],child:['1-2 yas','3-4 yas','5-6 yas','7-8 yas','9-10 yas']};
 function sizesFor(id){return productSizes.filter(x=>Number(x.product_id)===Number(id));}
-function sizeSummary(id){const rows=sizesFor(id);return rows.length?rows.map(x=>`${esc(x.size_label)}: ${Number(x.stock_quantity)}`).join(' · '):'Bedenleri tanımlanmadı';}
+function sizeSummary(id){const rows=sizesFor(id);return rows.length?`<div class="size-stock-list">${rows.map(x=>{const n=Number(x.stock_quantity);const tone=n<=0?'empty':n<=2?'low':'available';return `<span class="size-chip ${tone}"><b>${esc(x.size_label)}</b><strong>${n}</strong></span>`;}).join('')}</div>`:'<span class="size-unset">Bedenleri tanımlanmadı</span>'; }
 const pages={dashboard:['Genel Bakış','İşletmenin güncel durumu'],products:['Satış Yap / Stok','Ürünlerin beden bazlı stok durumu'],sales:['Satışlarım','Gerçekleşen satış kayıtları'],reports:['Raporlar','Ciro ve kârlılık özeti'],staff:['Personel','Kullanıcı ve yetki listesi']};
 function money(v){return Number(v||0).toLocaleString('tr-TR',{style:'currency',currency:'TRY'});}function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}function status(t,err=false){$('globalStatus').textContent=t;$('globalStatus').classList.toggle('error',err);}function isAdmin(){return currentRole==='admin';}function dateFmt(v){return new Date(v).toLocaleString('tr-TR',{dateStyle:'short',timeStyle:'short'});}function startOfDay(d=new Date()){return new Date(d.getFullYear(),d.getMonth(),d.getDate());}
 function showPage(name){if(!pages[name]||(name==='staff'&&!isAdmin())||(!isAdmin()&&!['products','sales'].includes(name)))return;document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$('page-'+name).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));$('pageTitle').textContent=pages[name][0];$('pageSub').textContent=pages[name][1];if(name==='sales')renderSales();if(name==='reports')renderReports();if(name==='dashboard')renderDashboard();if(name==='products')renderProducts();if(name==='staff')loadStaff();}
